@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "z-IIG3J3CRRCN2FpIPgCd"
+uri = "file://artifacts/portfolio/src/assets/images/neurotrend.png"
+type = "image"
+title = "Dark analytics dashboard"
+
+[[generated]]
+id = "eMmzTnLmYP0mUlTolVAW4"
+uri = "file://artifacts/portfolio/src/assets/images/forexpilot.png"
+type = "image"
+title = "Dark forex trading chart"
+
+[[generated]]
+id = "51OyJxuHdKDEPcUcAoH_n"
+uri = "file://artifacts/portfolio/src/assets/images/testgenerator.png"
+type = "image"
+title = "Dark IDE code editor"
