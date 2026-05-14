@@ -19,7 +19,7 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/dickson-tladi-56a974340";
 // ← To add your photo: place your image in artifacts/portfolio/public/
 //   e.g. public/profile.jpg  then set: const PROFILE_PHOTO = `${import.meta.env.BASE_URL}profile.jpg`;
 //   and replace the placeholder <div> in Hero with <img src={PROFILE_PHOTO} ... />
-const PROFILE_PHOTO: string | null = null;
+const PROFILE_PHOTO: string | null = `${import.meta.env.BASE_URL}profile.jpg`;
 
 // --- Components ---
 
