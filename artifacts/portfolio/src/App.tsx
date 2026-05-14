@@ -13,6 +13,14 @@ import testGeneratorImg from "./assets/images/testgenerator.png";
 
 const cvUrl = `${import.meta.env.BASE_URL}Dickson_Tladi_CV.pdf`;
 
+// ← Update this with your LinkedIn profile URL
+const LINKEDIN_URL = "https://www.linkedin.com/in/dickson-tladi";
+
+// ← To add your photo: place your image in artifacts/portfolio/public/
+//   e.g. public/profile.jpg  then set: const PROFILE_PHOTO = `${import.meta.env.BASE_URL}profile.jpg`;
+//   and replace the placeholder <div> in Hero with <img src={PROFILE_PHOTO} ... />
+const PROFILE_PHOTO: string | null = null;
+
 // --- Components ---
 
 const Navbar = () => {
@@ -89,43 +97,84 @@ const Hero = () => {
   return (
     <section id="hero" className="min-h-[100dvh] pt-20 flex items-center px-6">
       <div className="max-w-6xl mx-auto w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl"
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-sm font-medium mb-6">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-            Available for work
-          </div>
-          
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-4">
-            Dickson Tladi
-          </h1>
-          
-          <h2 className="text-2xl md:text-3xl text-primary font-medium mb-6">
-            Cloud Architect & Data Engineer
-          </h2>
-          
-          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-10">
-            Aspiring Cloud Architect & Data Engineer building scalable architecture, cloud-native systems, and data pipelines. Currently pursuing an Advanced Diploma in Business Information Technology at the University of Johannesburg.
-          </p>
-          
-          <div className="flex flex-wrap items-center gap-4 mb-12">
-            <a href="#projects" className="px-6 py-3 bg-primary text-primary-foreground font-medium rounded hover:bg-primary/90 transition-colors">
-              View Projects
-            </a>
-            <a href="#contact" className="px-6 py-3 bg-transparent text-foreground border border-input font-medium rounded hover:bg-secondary transition-colors">
-              Get in Touch
-            </a>
-          </div>
+        <div className="grid md:grid-cols-2 gap-12 items-center">
 
-          <a href={cvUrl} download className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors group">
-            <Download size={16} className="group-hover:-translate-y-1 transition-transform" />
-            Download CV
-          </a>
-        </motion.div>
+          {/* Text content */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-sm font-medium mb-6">
+              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+              Available for work
+            </div>
+
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-4">
+              Dickson Tladi
+            </h1>
+
+            <h2 className="text-2xl md:text-3xl text-primary font-medium mb-6">
+              Cloud Architect & Data Engineer
+            </h2>
+
+            <p className="text-lg text-muted-foreground leading-relaxed mb-10">
+              Aspiring Cloud Architect & Data Engineer building scalable architecture, cloud-native systems, and data pipelines. Currently pursuing an Advanced Diploma in Business Information Technology at the University of Johannesburg.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 mb-12">
+              <a href="#projects" className="px-6 py-3 bg-primary text-primary-foreground font-medium rounded hover:bg-primary/90 transition-colors">
+                View Projects
+              </a>
+              <a href="#contact" className="px-6 py-3 bg-transparent text-foreground border border-input font-medium rounded hover:bg-secondary transition-colors">
+                Get in Touch
+              </a>
+            </div>
+
+            <a href={cvUrl} download className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors group">
+              <Download size={16} className="group-hover:-translate-y-1 transition-transform" />
+              Download CV
+            </a>
+          </motion.div>
+
+          {/* Profile photo */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="flex justify-center md:justify-end"
+          >
+            <div className="relative">
+              {/* Decorative ring */}
+              <div className="absolute inset-0 rounded-full border-2 border-primary/20 scale-110"></div>
+              <div className="absolute inset-0 rounded-full border border-primary/10 scale-125"></div>
+
+              {/* Photo area — 320×320 circle */}
+              <div className="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-background shadow-2xl bg-secondary relative">
+                {PROFILE_PHOTO ? (
+                  <img
+                    src={PROFILE_PHOTO}
+                    alt="Dickson Tladi"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  /* Placeholder shown until a real photo is added */
+                  <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5 select-none">
+                    <span className="text-6xl md:text-7xl font-bold text-primary tracking-tighter">DT</span>
+                    <span className="text-xs text-muted-foreground mt-2 font-medium uppercase tracking-widest">Add photo</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Floating status badge */}
+              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-background border shadow-md px-4 py-1.5 rounded-full flex items-center gap-2 whitespace-nowrap">
+                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span className="text-xs font-semibold">Open to opportunities</span>
+              </div>
+            </div>
+          </motion.div>
+
+        </div>
       </div>
     </section>
   );
@@ -420,7 +469,7 @@ const Contact = () => {
                 <a href="https://github.com/Tladi95" target="_blank" rel="noreferrer" className="p-3 border rounded-full hover:bg-secondary hover:text-primary transition-all hover:-translate-y-1">
                   <Github size={20} />
                 </a>
-                <a href="#" className="p-3 border rounded-full hover:bg-secondary hover:text-primary transition-all hover:-translate-y-1">
+                <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="p-3 border rounded-full hover:bg-secondary hover:text-primary transition-all hover:-translate-y-1">
                   <Linkedin size={20} />
                 </a>
                 <a href="#" className="p-3 border rounded-full hover:bg-secondary hover:text-primary transition-all hover:-translate-y-1">
