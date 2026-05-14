@@ -191,16 +191,16 @@ const About = () => {
 
 const Skills = () => {
   const skills = [
-    { name: "React", level: "Advanced", icon: <SiReact size={24} className="text-primary" /> },
-    { name: "Python", level: "Advanced", icon: <SiPython size={24} className="text-primary" /> },
-    { name: "JavaScript", level: "Advanced", icon: <SiJavascript size={24} className="text-primary" /> },
-    { name: "C#", level: "Advanced", icon: <Code2 size={24} className="text-primary" /> },
+    { name: "React", level: "Intermediate", icon: <SiReact size={24} className="text-primary" /> },
+    { name: "Python", level: "Intermediate", icon: <SiPython size={24} className="text-primary" /> },
+    { name: "JavaScript", level: "Intermediate", icon: <SiJavascript size={24} className="text-primary" /> },
+    { name: "C#", level: "Intermediate", icon: <Code2 size={24} className="text-primary" /> },
     { name: "C++", level: "Intermediate", icon: <SiCplusplus size={24} className="text-primary" /> },
-    { name: "HTML", level: "Advanced", icon: <SiHtml5 size={24} className="text-primary" /> },
-    { name: "SQL", level: "Advanced", icon: <Database size={24} className="text-primary" /> },
+    { name: "HTML", level: "Intermediate", icon: <SiHtml5 size={24} className="text-primary" /> },
+    { name: "SQL", level: "Intermediate", icon: <Database size={24} className="text-primary" /> },
     { name: "Firebase", level: "Intermediate", icon: <SiFirebase size={24} className="text-primary" /> },
     { name: "MongoDB", level: "Intermediate", icon: <SiMongodb size={24} className="text-primary" /> },
-    { name: "Supabase", level: "Advanced", icon: <SiSupabase size={24} className="text-primary" /> },
+    { name: "Supabase", level: "Intermediate", icon: <SiSupabase size={24} className="text-primary" /> },
     { name: "Azure", level: "Certified", icon: <Cpu size={24} className="text-primary" />, highlight: true },
   ];
 
@@ -257,15 +257,15 @@ const Projects = () => {
       tags: ["TYPESCRIPT", "SUPABASE", "VITE"],
       description: "AI-powered trend analysis platform with real-time dashboards, automated QA, and API integration.",
       image: neuroTrendImg,
-      link: "#",
-      github: null
+      link: "https://github.com/Tladi95",
+      github: "https://github.com/Tladi95"
     },
     {
       title: "ForexPilot",
       tags: ["PYTHON", "FLASK", "BOOTSTRAP"],
       description: "Flask-based forex trading platform with a 5-model ensemble analyzer and risk management integration.",
       image: forexPilotImg,
-      link: "#",
+      link: "https://github.com/Tladi95/ForexPilot",
       github: "https://github.com/Tladi95/ForexPilot"
     },
     {
@@ -273,7 +273,7 @@ const Projects = () => {
       tags: ["REACT", "NODE.JS", "POSTGRESQL"],
       description: "Full-stack app converting English test instructions into structured JSON and executing them via automated environments.",
       image: testGeneratorImg,
-      link: "#",
+      link: "https://github.com/Tladi95/TestCaseGenerator",
       github: "https://github.com/Tladi95/TestCaseGenerator"
     }
   ];
@@ -330,7 +330,7 @@ const Projects = () => {
                   {projects[currentIndex].description}
                 </p>
                 <div className="flex items-center gap-6">
-                  <a href={projects[currentIndex].link} className="inline-flex items-center gap-2 font-semibold text-primary hover:text-primary/80 transition-colors">
+                  <a href={projects[currentIndex].link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-semibold text-primary hover:text-primary/80 transition-colors">
                     View Details <ExternalLink size={18} />
                   </a>
                   {projects[currentIndex].github && (
