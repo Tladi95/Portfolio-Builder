@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
-  Menu, X, Mail, Github, Linkedin, Twitter, ExternalLink, 
+  Menu, X, Mail, Github, Linkedin, ExternalLink, 
   MapPin, Phone, Download, ChevronLeft, ChevronRight, 
   Code2, Database, LayoutTemplate, Layers, Cpu
 } from "lucide-react";
@@ -14,7 +14,7 @@ import testGeneratorImg from "./assets/images/testgenerator.png";
 const cvUrl = `${import.meta.env.BASE_URL}Dickson_Tladi_CV.pdf`;
 
 // ← Update this with your LinkedIn profile URL
-const LINKEDIN_URL = "https://www.linkedin.com/in/dickson-tladi";
+const LINKEDIN_URL = "https://www.linkedin.com/in/dickson-tladi-56a974340";
 
 // ← To add your photo: place your image in artifacts/portfolio/public/
 //   e.g. public/profile.jpg  then set: const PROFILE_PHOTO = `${import.meta.env.BASE_URL}profile.jpg`;
@@ -466,14 +466,11 @@ const Contact = () => {
             <div className="pt-8 border-t">
               <div className="text-sm font-semibold text-muted-foreground mb-4 uppercase tracking-wider">Connect</div>
               <div className="flex gap-4">
-                <a href="https://github.com/Tladi95" target="_blank" rel="noreferrer" className="p-3 border rounded-full hover:bg-secondary hover:text-primary transition-all hover:-translate-y-1">
-                  <Github size={20} />
-                </a>
                 <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="p-3 border rounded-full hover:bg-secondary hover:text-primary transition-all hover:-translate-y-1">
                   <Linkedin size={20} />
                 </a>
-                <a href="#" className="p-3 border rounded-full hover:bg-secondary hover:text-primary transition-all hover:-translate-y-1">
-                  <Twitter size={20} />
+                <a href="mailto:dicksontladi@gmail.com" className="p-3 border rounded-full hover:bg-secondary hover:text-primary transition-all hover:-translate-y-1">
+                  <Mail size={20} />
                 </a>
               </div>
             </div>
