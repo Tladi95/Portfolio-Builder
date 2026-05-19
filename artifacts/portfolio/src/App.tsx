@@ -347,7 +347,7 @@ const Projects = () => {
     {
       title: "AI Content Studio",
       tags: ["TYPESCRIPT", "REACT", "AI"],
-      description: "AI-powered content creation platform for generating, editing, and managing digital content at scale using modern language models.",
+      description: "AI-powered image generation platform that lets users create, refine, and manage visual content at scale using modern generative models.",
       placeholder: { icon: <Wand2 size={64} />, gradient: "from-purple-500/20 to-pink-500/10" },
       link: "https://github.com/Tladi95/ai-content-studio",
       github: "https://github.com/Tladi95/ai-content-studio"
@@ -355,7 +355,7 @@ const Projects = () => {
     {
       title: "Bridge The Gap AI ChatBot",
       tags: ["TYPESCRIPT", "REACT", "AI"],
-      description: "Conversational AI chatbot designed to bridge communication gaps, providing intelligent responses and streamlined interactions for users.",
+      description: "AI chatbot that helps students navigate university and college options, covering admissions, programmes, and available finance and bursary options.",
       placeholder: { icon: <MessageSquareText size={64} />, gradient: "from-green-500/20 to-emerald-500/10" },
       link: "https://github.com/sentineltechnerds/Bridge_The_Gap_AI_ChatBot",
       github: "https://github.com/sentineltechnerds/Bridge_The_Gap_AI_ChatBot"
@@ -363,7 +363,7 @@ const Projects = () => {
     {
       title: "Clear View Finance",
       tags: ["TYPESCRIPT", "REACT", "FINANCE"],
-      description: "Personal finance management app offering clear visibility into spending, budgeting, and financial goals through intuitive dashboards.",
+      description: "Financial crime detection platform that analyses transaction data to identify suspicious patterns, anomalies, and fraud indicators in real time.",
       placeholder: { icon: <Wallet size={64} />, gradient: "from-amber-500/20 to-yellow-500/10" },
       link: "https://github.com/Tladi95/clear-view-finance",
       github: "https://github.com/Tladi95/clear-view-finance"
