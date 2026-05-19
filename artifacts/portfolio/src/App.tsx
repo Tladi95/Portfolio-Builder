@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
   Menu, X, Mail, Github, Linkedin, ExternalLink, 
   MapPin, Phone, Download, ChevronLeft, ChevronRight, 
-  Code2, Database, LayoutTemplate, Layers, Cpu
+  Code2, Database, LayoutTemplate, Layers, Cpu,
+  BarChart2, MessageSquareText, Wallet, Wand2
 } from "lucide-react";
 import { SiReact, SiPython, SiJavascript, SiCplusplus, SiHtml5, SiMongodb, SiSupabase, SiFirebase } from "react-icons/si";
 
@@ -217,7 +218,7 @@ const About = () => {
               
               <div className="grid grid-cols-3 gap-6 pt-8 mt-8 border-t">
                 <div>
-                  <div className="text-3xl md:text-4xl font-bold text-primary mb-1">3+</div>
+                  <div className="text-3xl md:text-4xl font-bold text-primary mb-1">7+</div>
                   <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Projects</div>
                 </div>
                 <div>
@@ -297,10 +298,20 @@ const Skills = () => {
   );
 };
 
+type Project = {
+  title: string;
+  tags: string[];
+  description: string;
+  image?: string;
+  placeholder?: { icon: React.ReactNode; gradient: string };
+  link: string;
+  github: string;
+};
+
 const Projects = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   
-  const projects = [
+  const projects: Project[] = [
     {
       title: "NeuroTrend",
       tags: ["TYPESCRIPT", "SUPABASE", "VITE"],
@@ -324,6 +335,38 @@ const Projects = () => {
       image: testGeneratorImg,
       link: "https://github.com/Tladi95/TestCaseGenerator",
       github: "https://github.com/Tladi95/TestCaseGenerator"
+    },
+    {
+      title: "Sentiment Insight Dashboard",
+      tags: ["TYPESCRIPT", "REACT", "VITE"],
+      description: "Real-time sentiment analysis dashboard that processes and visualises data trends, providing actionable insights through interactive charts and metrics.",
+      placeholder: { icon: <BarChart2 size={64} />, gradient: "from-blue-500/20 to-cyan-500/10" },
+      link: "https://github.com/Tladi95/Sentiment-Insight-Dashboard",
+      github: "https://github.com/Tladi95/Sentiment-Insight-Dashboard"
+    },
+    {
+      title: "AI Content Studio",
+      tags: ["TYPESCRIPT", "REACT", "AI"],
+      description: "AI-powered content creation platform for generating, editing, and managing digital content at scale using modern language models.",
+      placeholder: { icon: <Wand2 size={64} />, gradient: "from-purple-500/20 to-pink-500/10" },
+      link: "https://github.com/Tladi95/ai-content-studio",
+      github: "https://github.com/Tladi95/ai-content-studio"
+    },
+    {
+      title: "Bridge The Gap AI ChatBot",
+      tags: ["TYPESCRIPT", "REACT", "AI"],
+      description: "Conversational AI chatbot designed to bridge communication gaps, providing intelligent responses and streamlined interactions for users.",
+      placeholder: { icon: <MessageSquareText size={64} />, gradient: "from-green-500/20 to-emerald-500/10" },
+      link: "https://github.com/sentineltechnerds/Bridge_The_Gap_AI_ChatBot",
+      github: "https://github.com/sentineltechnerds/Bridge_The_Gap_AI_ChatBot"
+    },
+    {
+      title: "Clear View Finance",
+      tags: ["TYPESCRIPT", "REACT", "FINANCE"],
+      description: "Personal finance management app offering clear visibility into spending, budgeting, and financial goals through intuitive dashboards.",
+      placeholder: { icon: <Wallet size={64} />, gradient: "from-amber-500/20 to-yellow-500/10" },
+      link: "https://github.com/Tladi95/clear-view-finance",
+      github: "https://github.com/Tladi95/clear-view-finance"
     }
   ];
 
@@ -355,6 +398,18 @@ const Projects = () => {
             </button>
           </div>
         </motion.div>
+
+        {/* Slide indicators */}
+        <div className="flex items-center gap-2 mb-8">
+          {projects.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrentIndex(i)}
+              className={`h-1.5 rounded-full transition-all duration-300 ${i === currentIndex ? "w-8 bg-primary" : "w-2 bg-border hover:bg-muted-foreground"}`}
+            />
+          ))}
+          <span className="ml-2 text-sm text-muted-foreground">{currentIndex + 1} / {projects.length}</span>
+        </div>
 
         <div className="relative">
           <AnimatePresence mode="wait">
@@ -390,11 +445,18 @@ const Projects = () => {
                 </div>
               </div>
               <div className="order-1 lg:order-2 rounded-xl overflow-hidden border shadow-xl bg-background aspect-video">
-                <img 
-                  src={projects[currentIndex].image} 
-                  alt={projects[currentIndex].title} 
-                  className="w-full h-full object-cover"
-                />
+                {projects[currentIndex].image ? (
+                  <img 
+                    src={projects[currentIndex].image} 
+                    alt={projects[currentIndex].title} 
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className={`w-full h-full flex flex-col items-center justify-center bg-gradient-to-br ${projects[currentIndex].placeholder?.gradient ?? "from-primary/10 to-primary/5"} text-primary/40`}>
+                    {projects[currentIndex].placeholder?.icon}
+                    <span className="mt-4 text-sm font-medium text-muted-foreground">{projects[currentIndex].title}</span>
+                  </div>
+                )}
               </div>
             </motion.div>
           </AnimatePresence>
